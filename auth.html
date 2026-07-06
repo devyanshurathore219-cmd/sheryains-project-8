@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Welcome to FinTrack Pro — Sign in or create an account</title>
+    <meta name="description" content="Sign in or create your FinTrack Pro account. Your data stays private, in your browser." />
+    <meta name="theme-color" content="#0F172A" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
+    <style>
+      .auth-wrap {
+        min-height: 100dvh;
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        position: relative;
+        z-index: 1;
+      }
+      .auth-hero {
+        padding: 56px 64px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          radial-gradient(800px 500px at 10% 10%, rgba(99, 102, 241, 0.18), transparent 60%),
+          radial-gradient(700px 500px at 90% 90%, rgba(139, 92, 246, 0.16), transparent 60%);
+        border-right: 1px solid var(--border);
+      }
+      .brand-row { display: flex; align-items: center; gap: 12px; }
+      .brand-mark {
+        width: 42px; height: 42px; border-radius: 12px;
+        background: var(--grad-primary);
+        display: grid; place-items: center; color: #fff; font-size: 18px;
+        box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.6);
+      }
+      .brand-row strong { font-family: Poppins, Inter, sans-serif; font-size: 20px; letter-spacing: -0.01em; }
+      .brand-row span { color: var(--muted-2); font-weight: 600; margin-left: 4px; }
+
+      .hero-copy h1 {
+        font-family: Poppins, Inter, sans-serif;
+        font-size: clamp(34px, 4.2vw, 52px);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin: 0 0 18px;
+        background: linear-gradient(120deg, #fff 30%, #93c5fd 60%, #c4b5fd 100%);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .hero-copy p { color: var(--muted); font-size: 17px; max-width: 480px; line-height: 1.6; }
+
+      .feature-list { display: grid; gap: 14px; margin-top: 28px; max-width: 460px; }
+      .feature-list li {
+        display: flex; gap: 14px; align-items: flex-start;
+        color: var(--muted); font-size: 14.5px;
+        list-style: none;
+      }
+      .feature-list i {
+        width: 34px; height: 34px; border-radius: 10px;
+        display: grid; place-items: center; flex: 0 0 auto;
+        background: rgba(99, 102, 241, 0.12);
+        color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.25);
+      }
+      .feature-list b { color: var(--text); display: block; margin-bottom: 2px; font-weight: 600; }
+
+      .hero-foot { color: var(--muted-2); font-size: 13px; display: flex; gap: 18px; align-items: center; }
+      .hero-foot .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+
+      .auth-panel { display: grid; place-items: center; padding: 48px 32px; }
+      .auth-card {
+        width: 100%; max-width: 440px;
+        background: var(--card-2);
+        backdrop-filter: blur(24px) saturate(140%);
+        -webkit-backdrop-filter: blur(24px) saturate(140%);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-lg);
+        padding: 36px;
+        box-shadow: var(--shadow-2);
+      }
+      .auth-tabs {
+        display: grid; grid-template-columns: 1fr 1fr;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border);
+        border-radius: 12px; padding: 4px; margin-bottom: 24px;
+        position: relative;
+      }
+      .auth-tabs button {
+        background: transparent; border: 0; color: var(--muted);
+        padding: 10px 14px; font: inherit; font-weight: 600; font-size: 14px;
+        border-radius: 9px; cursor: pointer; transition: color var(--t-fast);
+      }
+      .auth-tabs button.active { color: #fff; background: var(--grad-primary); box-shadow: 0 6px 20px -8px rgba(99, 102, 241, 0.7); }
+
+      .auth-card h2 { font-family: Poppins, Inter, sans-serif; font-size: 24px; margin: 0 0 6px; letter-spacing: -0.01em; }
+      .auth-card .lede { color: var(--muted); font-size: 14px; margin: 0 0 22px; }
+
+      .field { display: grid; gap: 6px; margin-bottom: 14px; }
+      .field label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; text-transform: uppercase; }
+      .field .input-wrap { position: relative; }
+      .field .input-wrap i {
+        position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+        color: var(--muted-2); font-size: 14px;
+      }
+      .field input {
+        width: 100%; background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border-strong);
+        border-radius: 12px; padding: 13px 14px 13px 42px;
+        color: var(--text); font: inherit; font-size: 14.5px;
+        transition: border var(--t-fast), background var(--t-fast), box-shadow var(--t-fast);
+      }
+      .field input:focus { outline: none; border-color: var(--primary); background: rgba(59, 130, 246, 0.06); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+
+      .row-between { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin: 6px 0 20px; }
+      .row-between label { color: var(--muted); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+      .row-between a { color: var(--primary); text-decoration: none; font-weight: 600; }
+      .row-between a:hover { text-decoration: underline; }
+
+      .submit-btn {
+        width: 100%; padding: 14px; border-radius: 12px; border: 0;
+        background: var(--grad-primary); color: #fff; font: inherit; font-weight: 700; font-size: 15px;
+        cursor: pointer; letter-spacing: 0.01em;
+        box-shadow: 0 14px 34px -14px rgba(99, 102, 241, 0.7);
+        transition: transform var(--t-fast), box-shadow var(--t-fast), filter var(--t-fast);
+      }
+      .submit-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+      .submit-btn:active { transform: translateY(0); }
+
+      .divider { display: flex; align-items: center; gap: 12px; color: var(--muted-2); font-size: 12px; margin: 22px 0; }
+      .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+      .ghost-btn {
+        width: 100%; padding: 12px; border-radius: 12px;
+        border: 1px solid var(--border-strong); background: rgba(255,255,255,0.03);
+        color: var(--text); font: inherit; font-weight: 600; font-size: 14px;
+        cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        transition: background var(--t-fast), border var(--t-fast);
+      }
+      .ghost-btn:hover { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.22); }
+
+      .swap-note { text-align: center; margin-top: 18px; color: var(--muted); font-size: 13.5px; }
+      .swap-note a { color: var(--primary); font-weight: 600; cursor: pointer; text-decoration: none; }
+
+      .err {
+        background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #fca5a5; padding: 10px 12px; border-radius: 10px; font-size: 13px;
+        margin-bottom: 14px; display: none;
+      }
+      .err.show { display: block; animation: pop .2s var(--ease); }
+      @keyframes pop { from { transform: scale(.98); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+      .hidden { display: none !important; }
+
+      @media (max-width: 960px) {
+        .auth-wrap { grid-template-columns: 1fr; }
+        .auth-hero { padding: 36px 28px; border-right: 0; border-bottom: 1px solid var(--border); }
+        .hero-copy h1 { font-size: 32px; }
+        .feature-list { display: none; }
+        .auth-panel { padding: 28px 18px 56px; }
+        .auth-card { padding: 28px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-orbs" aria-hidden="true">
+      <span class="orb orb-1"></span>
+      <span class="orb orb-2"></span>
+      <span class="orb orb-3"></span>
+    </div>
+
+    <div class="auth-wrap">
+      <section class="auth-hero">
+        <div class="brand-row">
+          <div class="brand-mark"><i class="fa-solid fa-bolt"></i></div>
+          <div><strong>FinTrack</strong><span>Pro</span></div>
+        </div>
+
+        <div class="hero-copy">
+          <h1>Your money,<br/>beautifully under control.</h1>
+          <p>Track income, expenses, budgets and goals with a premium dashboard. Everything stays private — securely stored in your browser.</p>
+
+          <ul class="feature-list">
+            <li><i class="fa-solid fa-shield-halved"></i><div><b>100% private</b>Your data never leaves this device.</div></li>
+            <li><i class="fa-solid fa-chart-line"></i><div><b>Real insights</b>Charts, trends, and a live health score.</div></li>
+            <li><i class="fa-solid fa-bolt"></i><div><b>Lightning fast</b>No servers. No waiting. Just clarity.</div></li>
+          </ul>
+        </div>
+
+        <div class="hero-foot">
+          <span class="dot"></span> All systems private · Stored locally · v1.0
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-card" role="dialog" aria-label="Authentication">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="active" data-tab="signin" role="tab">Sign in</button>
+            <button type="button" data-tab="signup" role="tab">Create account</button>
+          </div>
+
+          <div id="errBox" class="err"></div>
+
+          <!-- Sign in -->
+          <form id="signinForm" autocomplete="on">
+            <h2>Welcome back</h2>
+            <p class="lede">Sign in to continue to your dashboard.</p>
+
+            <div class="field">
+              <label for="si-email">Email</label>
+              <div class="input-wrap"><i class="fa-solid fa-envelope"></i>
+                <input id="si-email" type="email" required placeholder="you@example.com" autocomplete="email" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="si-pass">Password</label>
+              <div class="input-wrap"><i class="fa-solid fa-lock"></i>
+                <input id="si-pass" type="password" required minlength="6" placeholder="••••••••" autocomplete="current-password" />
+              </div>
+            </div>
+
+            <div class="row-between">
+              <label><input type="checkbox" id="si-remember" checked /> Remember me</label>
+              <a href="#" id="forgot">Forgot?</a>
+            </div>
+
+            <button type="submit" class="submit-btn"><i class="fa-solid fa-arrow-right-to-bracket"></i> &nbsp;Sign in</button>
+
+            <div class="divider">or</div>
+            <button type="button" class="ghost-btn" id="demoBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Continue as guest</button>
+
+            <p class="swap-note">New here? <a data-swap="signup">Create an account</a></p>
+          </form>
+
+          <!-- Sign up -->
+          <form id="signupForm" class="hidden" autocomplete="on">
+            <h2>Create your account</h2>
+            <p class="lede">Start tracking in seconds — no email verification.</p>
+
+            <div class="field">
+              <label for="su-name">Full name</label>
+              <div class="input-wrap"><i class="fa-solid fa-user"></i>
+                <input id="su-name" type="text" required placeholder="Jane Doe" autocomplete="name" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="su-email">Email</label>
+              <div class="input-wrap"><i class="fa-solid fa-envelope"></i>
+                <input id="su-email" type="email" required placeholder="you@example.com" autocomplete="email" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="su-pass">Password</label>
+              <div class="input-wrap"><i class="fa-solid fa-lock"></i>
+                <input id="su-pass" type="password" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password" />
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn" style="margin-top:6px;"><i class="fa-solid fa-rocket"></i> &nbsp;Create account</button>
+
+            <p class="swap-note">Already have an account? <a data-swap="signin">Sign in</a></p>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const AUTH_KEY = "fintrack:auth";
+        const SESSION_KEY = "fintrack:session";
+
+        function loadAuth() {
+          try { return JSON.parse(localStorage.getItem(AUTH_KEY)) || { users: [] }; }
+          catch { return { users: [] }; }
+        }
+        function saveAuth(a) { localStorage.setItem(AUTH_KEY, JSON.stringify(a)); }
+        function hash(s) {
+          // tiny non-crypto hash — only to avoid storing plaintext
+          let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h) ^ s.charCodeAt(i);
+          return String(h >>> 0);
+        }
+        function setSession(user) {
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify({ email: user.email, name: user.name, t: Date.now() }));
+          if (document.getElementById("si-remember")?.checked !== false) {
+            localStorage.setItem(SESSION_KEY, JSON.stringify({ email: user.email, name: user.name, t: Date.now() }));
+          }
+        }
+        function resetAppData() {
+          // Start with a completely empty dataset for new accounts / guests.
+          localStorage.removeItem("fintrack:v1");
+          localStorage.setItem("fintrack:demoCleared:v1", "1");
+        }
+        function redirectToApp() { location.href = "./index.html"; }
+
+        // If already signed in, jump straight in
+        if (localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY)) {
+          redirectToApp(); return;
+        }
+
+        const tabs = document.querySelectorAll(".auth-tabs button");
+        const forms = { signin: document.getElementById("signinForm"), signup: document.getElementById("signupForm") };
+        const errBox = document.getElementById("errBox");
+
+        function show(tab) {
+          tabs.forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+          Object.entries(forms).forEach(([k, f]) => f.classList.toggle("hidden", k !== tab));
+          errBox.classList.remove("show");
+        }
+        tabs.forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
+        document.querySelectorAll("[data-swap]").forEach((a) =>
+          a.addEventListener("click", (e) => { e.preventDefault(); show(a.dataset.swap); })
+        );
+
+        function err(msg) { errBox.textContent = msg; errBox.classList.add("show"); }
+
+        forms.signup.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("su-name").value.trim();
+          const email = document.getElementById("su-email").value.trim().toLowerCase();
+          const pass = document.getElementById("su-pass").value;
+          if (pass.length < 6) return err("Password must be at least 6 characters.");
+          const a = loadAuth();
+          if (a.users.some((u) => u.email === email)) return err("An account with that email already exists. Try signing in.");
+          const user = { name, email, pw: hash(pass), createdAt: new Date().toISOString() };
+          a.users.push(user); saveAuth(a);
+          resetAppData();
+          setSession(user);
+          redirectToApp();
+        });
+
+        forms.signin.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const email = document.getElementById("si-email").value.trim().toLowerCase();
+          const pass = document.getElementById("si-pass").value;
+          const a = loadAuth();
+          const user = a.users.find((u) => u.email === email);
+          if (!user || user.pw !== hash(pass)) return err("Wrong email or password. Please try again.");
+          setSession(user);
+          redirectToApp();
+        });
+
+        document.getElementById("demoBtn").addEventListener("click", () => {
+          resetAppData();
+          setSession({ email: "guest@fintrack.local", name: "Guest" });
+          redirectToApp();
+        });
+
+        document.getElementById("forgot").addEventListener("click", (e) => {
+          e.preventDefault();
+          err("Since data is local-only, password reset isn't available. Create a new account if needed.");
+        });
+      })();
+    </script>
+  </body>
+</html>

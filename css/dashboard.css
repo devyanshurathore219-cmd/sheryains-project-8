@@ -1,0 +1,65 @@
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.page-head h1 { font-size: 26px; }
+.page-head p { color: var(--muted-2); margin: 4px 0 0; font-size: 13.5px; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.kpi {
+  position: relative; padding: 18px; border-radius: var(--radius);
+  background: var(--card-2); border: 1px solid var(--border);
+  overflow: hidden; cursor: default;
+  transition: transform var(--t-med) var(--ease), border-color var(--t-med);
+}
+.kpi:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+.kpi::before {
+  content: ""; position: absolute; inset: -1px -1px auto auto; width: 160px; height: 160px;
+  background: var(--grad-primary); opacity: 0.13; filter: blur(40px); border-radius: 50%;
+}
+.kpi .ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: white; background: var(--grad-primary); }
+.kpi.green .ic { background: var(--grad-green); }
+.kpi.red .ic { background: var(--grad-red); }
+.kpi.yellow .ic { background: var(--grad-yellow); }
+.kpi.purple .ic { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+.kpi.green::before { background: var(--grad-green); }
+.kpi.red::before { background: var(--grad-red); }
+.kpi.yellow::before { background: var(--grad-yellow); }
+
+.kpi h4 { font-size: 12px; color: var(--muted-2); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 14px; font-weight: 700; }
+.kpi .val { font-family: "Poppins","Inter",sans-serif; font-size: 26px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.kpi .meta { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12.5px; color: var(--muted-2); }
+.kpi .delta.up { color: var(--green); }
+.kpi .delta.down { color: var(--red); }
+.kpi .spark { position: absolute; right: 12px; bottom: 12px; width: 110px; height: 38px; opacity: 0.9; }
+
+.dash-grid {
+  display: grid; gap: 16px; margin-top: 18px;
+  grid-template-columns: 1.6fr 1fr;
+}
+.chart-card { padding: 18px; border-radius: var(--radius); background: var(--card-2); border: 1px solid var(--border); }
+.chart-card header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.chart-wrap { position: relative; height: 280px; }
+.chart-wrap.sm { height: 220px; }
+
+.activity { padding: 18px; border-radius: var(--radius); background: var(--card-2); border: 1px solid var(--border); }
+.activity header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.activity ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.activity li {
+  display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center;
+  padding: 10px; border-radius: 12px;
+  transition: background var(--t-fast);
+}
+.activity li:hover { background: color-mix(in oklab, var(--text) 5%, transparent); }
+.activity .ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in oklab, var(--primary) 14%, transparent); color: var(--primary); }
+.activity .ic.exp { background: color-mix(in oklab, var(--red) 14%, transparent); color: var(--red); }
+.activity .ic.inc { background: color-mix(in oklab, var(--green) 14%, transparent); color: var(--green); }
+.activity .title { font-weight: 600; font-size: 13.5px; }
+.activity .sub { color: var(--muted-2); font-size: 11.5px; margin-top: 2px; }
+.activity .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.activity .amt.inc { color: var(--green); }
+.activity .amt.exp { color: var(--red); }
+
+.insights {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px;
+}
+.insight { padding: 18px; border-radius: var(--radius); background: var(--card-2); border: 1px solid var(--border); display: grid; gap: 8px; }
+.insight .lbl { font-size: 12px; color: var(--muted-2); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; }
+.insight .tip { font-size: 13.5px; color: var(--muted); line-height: 1.5; }

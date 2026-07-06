@@ -1,0 +1,34 @@
+@media (max-width: 1180px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid { grid-template-columns: 1fr; }
+  .a-grid { grid-template-columns: repeat(2, 1fr); }
+  .a-charts, .a-charts.row2 { grid-template-columns: 1fr; }
+  .insights { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 900px) {
+  :root { --side-w: 0px; }
+  .sidebar {
+    position: fixed; left: 0; top: 0; width: 280px;
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-2);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .app-shell { grid-template-columns: 1fr; }
+  .only-mobile { display: inline-grid; }
+  .search { display: none; }
+  .topbar { grid-template-columns: auto 1fr auto; }
+  .bottom-nav { display: grid; }
+  .fab { display: none; }
+  .view { padding: 16px 14px 90px; }
+  .tx-row { grid-template-columns: 40px 1fr auto; }
+  .tx-row .actions { grid-column: 1 / -1; justify-content: flex-end; }
+}
+
+@media (max-width: 520px) {
+  .kpis { grid-template-columns: 1fr; }
+  .a-grid { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: 1fr; }
+  .page-head { flex-direction: column; align-items: flex-start; }
+  .page-head h1 { font-size: 22px; }
+}
